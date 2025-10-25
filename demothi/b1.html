@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body >
+   <img src="images/t.png" alt="" id="img" >
+
+   <button type="button" onclick="bat()">Turn on the light</button>
+   <button type="button" onclick="tat()">Turn off the light</button>
+
+   <script>
+    function bat(){
+        document.getElementById('img').src='images/b.png';
+    }
+    function tat(){
+        document.getElementById('img').src = 'images/t.png';
+    }
+   </script>
+   <style>
+        img{
+            width: 100px;
+            height: 200px;
+        }
+   </style>
+</body>
+</html>

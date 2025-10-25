@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Đăng ký khóa học</title>
+  <script>
+    function tinhtien() {
+      var hp = document.getElementById("hocphi");
+      var soluong = document.getElementById("soluong");
+      var thanhTien = document.getElementById("thanhtien");
+      thanhTien.value = Number(hp.value) * Number(soluong.value);
+    }
+
+    function hinhthuchoc() {
+      var hinhthuc = document.getElementsByName("hth");
+      var ve = document.getElementById("veguixe");
+      if (hinhthuc[0].checked) {
+        ve.value = 1000;
+      } else if (hinhthuc[1].checked) {
+        ve.value = 0;
+      }
+    }
+
+    function Loaikhoa() {
+      var kh = document.getElementById("khoahoc");
+      var hp = document.getElementById("hocphi");
+
+      if (kh.value == "JS") {
+        hp.value = 1000;
+      } else if (kh.value == "PHP") {
+        hp.value = 2000;
+      } else if (kh.value == "C") {
+        hp.value = 0;
+      } else {
+        hp.value = "";
+      }
+
+      tinhtien();
+    }
+
+    function dangky() {
+      var Ten = document.getElementById("name");
+      var pass = document.getElementById("password");
+      var repas = document.getElementById("repass");
+      var email = document.getElementById("email");
+      var sdt = document.getElementById("tel");
+
+      const nameRang = /^(?=.*[a-zA-Z])(?=.*\d).+$/;
+      const passRang = /^(?=.*[a-z])(?=.*[A-Z]).{8,}$/;
+      const emRang = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      const sdtRang = /^0\d{9}$/;
+
+      if (Ten.value.trim() == "") {
+        alert("Nhập họ và tên");
+        return false;
+      } else if (!nameRang.test(Ten.value)) {
+        alert("Tên phải chứa cả chữ và số");
+        return false;
+      }
+
+      if (pass.value.trim() == "") {
+        alert("Nhập mật khẩu");
+        return false;
+      } else if (!passRang.test(pass.value)) {
+        alert("Mật khẩu phải có chữ thường, chữ hoa và ít nhất 8 ký tự");
+        return false;
+      }
+
+      if (repas.value !== pass.value) {
+        alert("Mật khẩu không khớp");
+        return false;
+      }
+
+      if (email.value.trim() == "") {
+        alert("Nhập email");
+        return false;
+      } else if (!emRang.test(email.value)) {
+        alert("Email không hợp lệ");
+        return false;
+      }
+
+      if (sdt.value.trim() == "") {
+        alert("Nhập số điện thoại");
+        return false;
+      } else if (!sdtRang.test(sdt.value)) {
+        alert("Số điện thoại phải bắt đầu bằng 0 và đủ 10 số");
+        return false;
+      }
+
+      alert("Đăng ký thành công!");
+      return true;
+    }
+  </script>
+</head>
+<body>
+  <h1>Đăng ký khóa học</h1>
+  <form onsubmit="return dangky()">
+    <table>
+      <tr>
+        <td>Họ và Tên</td>
+        <td><input type="text" id="name"></td>
+      </tr>
+      <tr>
+        <td>Email</td>
+        <td><input type="email" id="email"></td>
+      </tr>
+      <tr>
+        <td>Password</td>
+        <td><input type="password" id="password"></td>
+      </tr>
+      <tr>
+        <td>Repass</td>
+        <td><input type="password" id="repass"></td>
+      </tr>
+      <tr>
+        <td>Số điện thoại</td>
+        <td><input type="tel" id="tel"></td>
+      </tr>
+      <tr>
+        <td>Khóa học</td>
+        <td>
+          <select id="khoahoc" onchange="Loaikhoa()">
+            <option value="">-- Chọn khóa học --</option>
+            <option value="JS">JS</option>
+            <option value="PHP">PHP</option>
+            <option value="C">C</option>
+          </select>
+        </td>
+      </tr>
+      <tr>
+        <td>Học phí</td>
+        <td><input type="text" id="hocphi" readonly></td>
+      </tr>
+      <tr>
+        <td>Số lượng</td>
+        <td><input type="number" id="soluong" value="1" onchange="tinhtien()"></td>
+      </tr>
+      <tr>
+        <td>Thành tiền</td>
+        <td><input type="text" id="thanhtien" readonly></td>
+      </tr>
+      <tr>
+        <td>Hình thức học</td>
+        <td>
+          <input type="radio" name="hth" onchange="hinhthuchoc()"> Tại trường
+          <input type="radio" name="hth" onchange="hinhthuchoc()"> Online
+        </td>
+      </tr>
+      <tr>
+        <td>Vé gửi xe</td>
+        <td><input type="text" id="veguixe" readonly></td>
+      </tr>
+      <tr>
+        <td colspan="2">
+          <button type="submit">Đăng ký</button>
+        </td>
+      </tr>
+    </table>
+  </form>
+</body>
+</html>

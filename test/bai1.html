@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Dat hang </h1>
+    <form action="" onsubmit="return datmua()">
+        <table>
+            <tr>
+                <td>Nhap ten</td>
+                <td><input type="text" name="" id="name"></td>
+                <td><span id="error-name"></span></td>
+
+            </tr>
+            <tr>
+                <td>Nhap email</td>
+                <td><input type="email" name="" id="email"></td>
+                <td><span id="error-email"></span></td>
+            </tr>
+            <tr>
+                <td>Nhap sdt</td>
+                <td><input type="tel" name="" id="phone"></td>
+            <td><span id="error-phone"></span></td>
+
+            </tr>
+            <tr>
+                <td>Nhap password</td>
+                <td><input type="password" name="" id="password"></td>
+            <td><span id="error-password"></span></td>
+
+
+            </tr>
+            <tr>
+                <td>Nhap repass</td>
+                <td><input type="password" name="" id="repass"></td>
+            <td><span id="error-repass"></span></td>
+
+            </tr>
+            <tr>
+                <td>Don gia</td>
+                <td><input type="number" name="" id="dongia" onchange="thanhtien()" readonly ></td>
+            </tr>
+            <tr>
+                <td>Chon loai hang</td>
+                <td>
+                    <select name="" id="chonhang" onchange="chonloai()">
+                        <option value="loaihang">Loai hang</option>
+                        <option value="loai1">Loai 1</option>
+                        <option value="loai2">Loai 2</option>
+                        <option value="loai3">Loai 3</option>
+                    </select>
+                    <td><span id="error-chonhang"></span></td>
+
+                </td>
+            </tr>
+            <tr>
+                <td>Nhap so luong</td>
+                <td><input type="number" name="" id="soluong" onchange="thanhtien()"></td>
+                <td><span id="error-soluong"></span></td>
+
+            </tr>
+            <tr>
+                <td>Tinh tien</td>
+                <td><input type="text" name="" id="tinhtien" readonly onchange="thanhtien()"></td>
+            </tr>
+            <tr>
+                <td>Hinh thuc</td>
+                <td>
+                    <input type="radio" name="ht" onchange="diadiem()" id="tm">Tien mat
+                    <input type="radio" name="ht" onchange="diadiem()" id="ck">Chuyen khoan
+            <td><span id="error-radio"></span></td>
+
+                </td>
+            </tr>
+            <tr>
+                <td><button type="submit">Tinh tong</button></td>
+            </tr>
+        </table>
+    </form>
+    <script src="layou.js"></script>
+</body>
+</html>

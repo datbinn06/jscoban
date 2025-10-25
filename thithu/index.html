@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Đăng ký thành viên</h1>
+    <form action="" onsubmit="return dangky()">
+        <table>
+            <tr>
+                <td>User name : </td>
+                <td><input type="text" id="name"></td>
+                <td><span id="erro-name"></span></td>
+            </tr>
+            <tr>
+            <td> Email : </td>
+            <td><input type="email"  id="email"></td>
+            <td><span id="erro-email"></span></td>
+
+        </tr>
+
+        <tr>
+            <td>Số điện thoại</td>
+            <td><input type="tel"  id="tel"></td>
+            <td><span id="erro-tel"></span></td>
+
+        </tr>
+        <tr>
+            <td>Pass cũ</td>
+            <td><input type="password"  id="oldpass"></td>
+            <td><span id="erro-oldpass"></span></td>
+ 
+        </tr>
+        <tr>
+            <td> Đổi pass mới</td>
+            <td><input type="password"  id="newpass"></td>
+            <td><span id="erro-newpass"></span></td>
+        </tr>
+        <tr>
+            <td>Nhập lại pass</td>
+            <td><input type="password"  id="repass"></td>
+            <td><span id="erro-repass"></span></td>
+        </tr>
+        <tr>
+            <td>Bạn biết chúng tôi qua</td>
+            <td>
+            <input type="radio" name="tt" id="gt"> Giới thiệu
+            <input type="radio" name="tt" id="fb">Facebook
+            <td><span id="erro-radio"></span></td>
+            </td>
+        </tr>
+        <tr>
+            <td><button type="submit">Đăng ký </button></td>
+        </tr>
+        </table>
+    </form>
+
+    <script src="ok.js"></script>
+
+<style>
+    .input-error {
+    border: 2px solid red;
+    border-radius: 5px;
+}
+
+</style>
+
+
+
+    
+</body>
+</html>

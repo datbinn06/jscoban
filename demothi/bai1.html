@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body onload="start()">
+    <img src="images/0.jpg" id="silder">
+    <input type="button" name="" value="start" onclick="start()">
+    <input type="button" name="" value="stop" onclick="stop()">
+    <input type="button" name="" value="last" onclick="last()">
+    <span id="thu-tu-anh">1/5</span>
+    <input type="button" name="" value="first" onclick="first()">
+    <input type="button" name="" value="next" onclick="next()">
+    <input type="button" name="" value="back" onclick="back()">
+
+    <script>
+        var index=0;
+        var t;
+        var Arr=[];
+        var anh=document.getElementById("silder");
+        var thutuanh=document.getElementById("thu-tu-anh");
+
+        for(let i=0;i<5;i++){
+            Arr[i]=new Image;
+            Arr[i].src='images/'+i+".jpg";
+        }
+
+        function start(){
+            document.getElementById("silder").src=Arr[index].src;
+
+            index++;
+            if(index==Arr.length){
+                index=0;
+            }
+            t=setTimeout(start,1000);
+
+
+            anh.src=Arr[index].src;
+            thutuanh.innerText=(index+1)+"/"+Arr.length;
+        }
+        function stop(){
+            clearTimeout(t);
+        }
+        function last(){
+            index=Arr.length-1;
+            anh.src=Arr[index].src;
+
+        thutuanh.innerText=(index+1)+"/"+Arr.length;
+
+        }
+        function first(){
+            index=0;
+            anh.src=Arr[index].src;
+
+        thutuanh.innerText=(index+1)+"/"+Arr.length;
+
+        }
+        function next(){
+            index++;
+            if(index==Arr.length){
+                index=0;
+            }
+            anh.src=Arr[index].src;
+
+        thutuanh.innerText=(index+1)+"/"+Arr.length;
+
+        }
+        function back(){
+            index--;
+            if(index<0){
+            index=Arr.length-1;
+
+            }
+            anh.src=Arr[index].src;
+
+            thutuanh.innerText=(index+1)+"/"+Arr.length;
+        }
+    </script>
+
+    <style>
+        img{
+            width: 200px;
+            height: 200px;
+        }
+    </style>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Dang ky khoa hoc</h1>
+    <form action="" method="post" onsubmit="return dangky()">
+        <table>
+            <tr>
+                <td>Ho Va Ten</td>
+                <td><input type="text" name="" id="name"></td>
+            </tr>
+            <tr>
+                <td>Email</td>
+                <td><input type="email" name="" id="email"></td>
+            </tr>
+            <tr>
+                <td>Mat khau</td>
+                <td><input type="password" name="" id="password"></td>
+            </tr>
+            <tr>
+                <td>Nhap lai mat khau</td>
+                <td><input type="password" name="" id="repass"></td>
+            </tr>
+            <tr>
+                <td>So dien thoai</td>
+                <td><input type="number" name="" id="sdt"></td>
+            </tr>
+            <tr>
+                <td>Khoa hoc</td>
+                <td>
+                    <select name="" id="loaihang" onchange="khoahoc()">
+                        <option value="chonkhoa">Chon khoa</option>
+                        <option value="Dev C">Dev C</option>
+                        <option value="JS">JS</option>
+                    </select>
+                </td>
+            </tr>
+            <tr>
+                <td>Hoc phi</td>
+                <td><input type="number"name="" id="hocphi" onchange="tinhtien()" readonly></td>
+            </tr>
+            <tr>
+                <td>So luong</td>
+                <td><input type="number" name="" id="soluong" onchange="tinhtien()"></td>
+            </tr>
+            <tr>
+                <td>Thanh tien</td>
+                <td><input type="text" name="" id="thanhtien" readonly></td>
+            </tr>
+            <tr>
+                <td>Hinh thuc hoc</td>
+                <td>
+                    <input type="radio" name="hth" id="tt" onchange="diadiem()">Tai truong
+                    <input type="radio" name="hth" id="onl" onchange="diadiem()">online
+                </td>
+            </tr>
+            <tr>
+                <td>Ve gui xe</td>
+                <td><input type="text" name="" id="veguixe" readonly onchange="tinhtien()"></td>
+            </tr>
+            <tr>
+                <td><button type="submit">Dang ky</button></td>
+            </tr>
+        </table>
+    </form>
+    <script src="bai8.js"></script>
+</body>
+</html>

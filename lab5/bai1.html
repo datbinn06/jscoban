@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+ 
+        <label for="" id="pro" data-price="2000">Iphone 16</label>
+        <input type="number" name="" id="soluong" value="">
+        <button onclick="display()">OK</button>
+        
+
+        <hr>
+        <h3>Name : 
+            <span id="name">?</span>
+        </h3>
+        <h3>Amount :
+            <span id="amount">?</span>
+        </h3>
+
+
+        <script>
+            function display(){
+                var pro=document.getElementById('pro')
+                var name=pro.innerText;
+                document.getElementById('name').innerText=name;
+                var price=pro.getAttribute('data-price');
+                var soluongmua=document.getElementById('soluong').value;
+                var amount=price*soluongmua;
+                document.getElementById('amount').innerText=amount;
+
+            }
+        </script>
+
+</body>
+</html>

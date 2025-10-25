@@ -1,0 +1,303 @@
+*{
+    margin: 0%;
+    padding: 0%;
+    box-sizing: border-box;
+}
+.warper{
+    width: 980px;
+    margin: auto;
+}
+.header-main{
+    background-color: white;
+    height: 150px;
+    text-align: center;
+}
+.logo-main{
+    width: 250px;
+}
+
+
+.nav-main{
+    background-color: orange;
+    height: 50px;
+}
+.nav-main ul li {
+    list-style: none;
+    line-height: 50px;
+    float: left;
+}
+.nav-main ul li :hover{
+    background-color: black;
+    width: 100%;
+}
+.nav-main a {
+    text-decoration: none;
+    color: white;
+    padding: 0 20px;
+    display: block;
+}
+.input-main{
+    padding-top: 15px;
+}
+.button-main{
+    margin-left: 5px;
+}
+.input-mainn{
+   width: 200px;
+}
+
+
+.banner-main{
+    width: 100%;
+    height: 250px;
+}
+.tieude{
+    color: red;
+    margin-top: 60px
+}
+.tieude a{
+   text-decoration: none;
+   color: red;
+}
+
+.product{
+    display: grid;
+    grid-gap: 30px;
+    grid-template-columns: 1fr 1fr 1fr  ;
+}
+.product-main{
+    height: 290px;
+    border: 1px solid orangered;
+    padding: 0 20px;
+    text-align: center;
+    border-radius: 7px;
+}
+.pro-img{
+    width: 215px;
+}
+.pro-money span {
+    text-decoration: line-through;
+    color: gray; 
+}
+.pro-money {
+    color: red;
+    font-size: 19px;
+    font-weight: bolder;
+    
+}
+.pro-ten{
+    font-size: 19px;
+}
+.pro-ten:hover{
+    color: red;
+    font-weight: bold;
+}
+.pro-img:hover {
+    transform: translateY(5px);
+}
+.slide-img{
+    width: 200px;
+    height: 200px;
+}
+
+.content{
+    font-size: 20px;
+    
+}
+.menu{
+    float: left;
+}
+.sanpham-main{
+    width: 450px;
+    height: 600px;
+}
+.text {
+    width: 50%;
+    float: right;
+    font-size: 25px;
+    font-weight: bolder;
+}
+.abb{
+    font-size: 20px;
+    color: red;
+}
+.submit-main{
+    text-align: center;
+    background-color: orangered;
+    display: block;
+    margin: 210px auto; 
+    text-align: center;
+}
+.submit-main:hover{
+   background-color: yellow;
+}
+.lienhe-main input{
+    padding: 5px;
+}
+.footer-main {
+    height: 100px;
+    background-color:orange;
+}
+.footer-main a {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    padding: 5px;
+}
+.nav-main ul li .menu{
+    display: none; 
+    position: absolute;
+    background-color: orange;
+    width: 103px;
+}
+.nav-main ul li:hover .menu {
+ display: block; 
+}
+.nav-main ul li .menu li {
+    float: none;
+}
+footer {
+    background-color: yellow ;
+    color: black ;
+    height: 200px;
+}
+
+.footer-container {
+    display: flex;
+    gap: 80px; 
+}
+.footer-column a {
+    text-decoration: none;
+    font-size: 17px;
+    
+}
+.footer-column ul li {
+    list-style: none;
+    padding: 5px;
+}
+.h3-main{
+    text-align: center;
+}
+.anh a {
+    text-decoration: none;
+    font-size: 20px;
+    font-weight: bold;
+}
+.anh a:hover{
+    color: red;
+}
+.anh ul li {
+    list-style: none;
+    margin: 20px;
+}
+.video-main{
+  float: left;
+  width: 450px;
+  height: 300px;
+  margin: 20px 20px 20px 0 ;
+}
+.anh{
+    overflow: auto;
+}
+.pro-namee a{
+    text-decoration: none;
+}
+.slideshow-container {
+    position: relative;
+    max-width: 100%;
+    height: 300px;
+    overflow: hidden;
+}
+
+.mySlides {
+    display: none;
+    width: 100%;
+    height: 100%;
+}
+
+.slide-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.fade {
+    animation: fade 1.5s ease-in-out;
+}
+
+@keyframes fade {
+    from {opacity: 0.4;}
+    to {opacity: 1;}
+}
+    body {
+        font-family: Arial, sans-serif;
+        background: #f2f2f2;
+        padding: 30px;
+        display: flex;
+        justify-content: center;
+    }
+
+    form {
+        background: #ffffff;
+        padding: 25px 40px;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    table {
+        width: 100%;
+    }
+
+    td {
+        padding: 10px 5px;
+        vertical-align: top;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"] {
+        width: 100%;
+        padding: 8px 10px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        box-sizing: border-box;
+    }
+
+    input[readonly] {
+        background-color: #f9f9f9;
+        color: #666;
+    }
+
+    button {
+        background-color: #007bff;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 16px;
+        transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+        background-color: #0056b3;
+    }
+
+ 
+    @media (max-width: 600px) {
+        form {
+            width: 100%;
+            padding: 20px;
+        }
+
+        td {
+            display: block;
+            width: 100%;
+        }
+
+        td:first-child {
+            font-weight: bold;
+            margin-top: 10px;
+        }
+    }
+
+

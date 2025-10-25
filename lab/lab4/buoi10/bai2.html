@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body onload="loatanh()">
+    <img src="images/banner.jpg" id="anh" name="anh1" onmouseover="anhhover()" onmouseout="anhout()">
+
+    <script>
+        var anhover=new Image;
+        var anh2out=new Image;
+        function loatanh(){
+            anhover.src="images/banner.jpg";
+            anh2out.src="images/ffr.jpg";
+        }
+        function anhhover(){
+            document.anh1.src=anhover.src
+        }
+        function anhout(){
+            document.anh1.src= anh2out.src
+        }
+    </script>
+</body>
+</html>

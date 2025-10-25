@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body onload="start()">
+    <img src="images/0.jpg" alt="" id="silder">
+   <input type="button" value="start" onclick="start()">
+   <input type="button" value="stop" onclick="stop()">
+   <input type="button" value="first" onclick="first()">
+   <input type="button" value="last" onclick="last()">
+   <input type="button" value="next" onclick="next()">
+   <input type="button" value="back" onclick="back()">
+
+   <script>
+    var Arr=[];
+    var t;
+    var index=0;
+    var anh=document.getElementById("silder");
+
+    for(let i=0;i<7;i++){
+        Arr[i]=new Image;
+        Arr[i].src='images/'+i+'.jpg';
+    }
+    function start(){
+        document.getElementById("silder").src= Arr[index].src;
+        index++;
+        if(index==Arr.length){
+            index=0;
+        }
+        t=setTimeout(start,1500);
+    }
+
+    function stop(){
+        clearTimeout(t);
+    }
+    function first(){
+        index=0;
+        anh.src=Arr[index].src
+    }
+    function last(){
+      index=Arr.length- 1
+      anh.src=Arr[index].src
+
+    }
+    function next(){
+        index++;
+        if(index==Arr.length){
+            index=0;
+        }
+      anh.src=Arr[index].src
+
+    }
+    function back(){
+        index--;
+        if(index<0){
+        index=Arr.length- 1
+        }   
+      anh.src=Arr[index].src
+
+    }
+   </script>
+   <style>
+    img{
+        width: 200px;
+        height: 100px;
+    }
+   </style>
+
+    
+</body>
+</html>

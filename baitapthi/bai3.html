@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tính tiền dịch vụ sửa chữa xe máy</title>
+</head>
+<body>
+    <form action="" onsubmit="return tinhTien();">
+        <h2>Đăng ký dịch vụ sửa chữa xe máy</h2>
+
+        <!-- Họ tên khách hàng -->
+        <label for="khachhang">Họ tên khách hàng: </label>
+        <input type="text" id="khachhang" name="khachhang" required><br><br>
+
+        <!-- Chọn dịch vụ -->
+        <label>Chọn dịch vụ:</label><br>
+        <input type="checkbox" id="thaynhot" value="100000" onchange="tinhTien();"> Thay nhớt (100k)<br>
+        <input type="checkbox" id="ruaxe" value="50000" onchange="tinhTien();"> Rửa xe (50k)<br>
+        <input type="checkbox" id="thaylop" value="200000" onchange="tinhTien();"> Thay lốp (200k)<br><br>
+
+        <!-- Tổng tiền -->
+        <label for="tongtien">Tổng tiền: </label>
+        <input type="number" id="tongtien" name="tongtien" readonly><br><br>
+
+        <button type="submit">Đặt dịch vụ</button>
+    </form>
+
+    <script>
+        function tinhTien() {
+            var tongTien = 0;
+
+            // Lấy các checkbox và tính tổng giá trị
+            if (document.getElementById("thaynhot").checked) {
+                tongTien += 100000; // Thay nhớt
+            }
+            if (document.getElementById("ruaxe").checked) {
+                tongTien += 50000; // Rửa xe
+            }
+            if (document.getElementById("thaylop").checked) {
+                tongTien += 200000; // Thay lốp
+            }
+
+           
+            document.getElementById("tongtien").value = tongTien;
+
+            var kh = document.getElementById("khachhang").value;
+            if (kh === "") {
+                alert("Họ tên không được để trống.");
+                return false;
+            }
+            if (tongTien == 0) {
+                alert("Vui lòng chọn ít nhất một dịch vụ.");
+                return false;
+            }
+
+            return true;
+        }
+    </script>
+</body>
+</html>

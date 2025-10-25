@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <script>
+        function tinhtien(){
+           var dongia = document.getElementById("dongia");
+           var soluong = document.getElementById("soluong");
+           document.getElementById("thanhtien").value = Number(dongia.value) * Number(soluong.value);
+    
+        }
+
+        function diadiem(){
+            var noi = document.getElementsByName("nthanh");
+            var phivanchuyen = document.getElementById("phivanchuyen");
+            if(noi[0].checked){
+                phivanchuyen.value=0;
+            }
+            if(noi[1].checked){
+                phivanchuyen.value=30000;
+            }
+        }
+
+        function thaydoiDongia() {
+            var loaihang = document.getElementById("loaihang").value;
+            var dongia = document.getElementById("dongia");
+
+            if (loaihang === "loai 1") {
+                dongia.value = 7000; 
+            } else if (loaihang === "loai 2") {
+                dongia.value = 4000; 
+            } else {
+                dongia.value = 0; 
+            }
+
+            tinhtien(); 
+        } 
+        function datmua(){
+            var kh =document.getElementById('khachhang')
+            if(kh.value==""){
+                alert("khong dc de trong muc khach hang");
+                return false;
+            }
+            var lh=document.getElementById("loaihang")
+           if(lh.value=="chon loai"){
+            alert("vui long chon loai hang");
+            return false;
+          }
+
+
+        var dg=document.getElementById("dongia")
+        if(dg.value==0){
+            alert("don gia > 0 ");
+            return false;
+        }
+
+        var sl =document.getElementById("soluong")
+        if(sl.value==0){
+            alert("so luong > 0");
+            return false;
+        }
+
+        var nnh = document.getElementsByName("nthanh");
+           if(!nnh[0].checked && !nnh[1].checked ){
+             alert("Chon noi gia hang ");
+            return false;
+           }
+
+           alert('ban da dat hang thanh cong ');
+           return true;
+        }
+       
+
+
+    </script>
+</head>
+<body>
+    <div class="warper">
+        <form action=""  onsubmit=" return datmua();" >
+         <div class="form-main">
+            <label for="">Khach hang</label>
+            <input type="text" name="" id="khachhang">
+         </div>
+
+         <div class="form-main">
+            <label for="">Loai hang</label>
+            <select name="" id="loaihang"  onchange="thaydoiDongia();" >
+                <option value="chon loai">chon loai</option>
+                <option value="loai 1">loai 1</option>
+                <option value="loai 2">loai 2</option>
+            </select>
+         </div>
+
+         <div class="form-main">
+            <label for="">Don gia </label>
+            <input type="number" min="0" step="1" name="" id="dongia" value="0" onchange="tinhtien();">
+         </div>
+
+         <div class="form-main">
+            <label for="">So luong</label>
+            <input type="number" min="0" step="1" name="" id="soluong" value="0" onchange="tinhtien();">
+         </div>
+
+         <div class="form-main">
+            <label for="">Thanh tien</label>
+            <input type="number" name="" id="thanhtien" >
+         </div>
+
+         <div class="form-main">
+            <label for="">noi nhan hang</label>  
+            <input type="radio" name="nthanh" onchange="diadiem();" >Noi thanh
+            <input type="radio" name="nthanh" onchange="diadiem();" >Ngoai thanh
+         </div>
+
+         <div class="form-main">
+            <label for="">Phi van chuyen</label>
+            <input type="text" name="" id="phivanchuyen" >
+         </div>
+
+         <div class="nut">
+            <button type="submit">Dat mua</button>
+         </div>
+
+        </form>
+    </div>
+
+    <style>
+        .warper{
+            text-align: center;
+            width: 600px;
+            border: 1px solid red;
+        
+        }
+        .form-main{
+            padding: 10px;
+        }
+    </style>
+</body>
+</html>

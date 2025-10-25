@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Hoa don</h1>
+
+    <form action="" onsubmit="return datmua()" >
+        <table>
+            <tr>
+                <td>khach hang</td>
+                <td><input type="text" name="" id="khachhang"></td>
+            </tr>
+            <tr>
+                <td>Loai hang</td>
+                <td>
+                    <select name="" id="loaihang" onchange="Loaihang()">
+                        <option value="chonloai">Chon loai</option>
+                        <option value="loai 1">Loai 1</option>
+                        <option value="loai 2">Loai 2</option>
+                    </select>
+            </td>
+            </tr>
+            <tr>
+                <td>Don gia </td>
+                <td><input type="text" name="" id="dongia" readonly onchange="tinhtien()"></td>
+            </tr><tr>
+                <td>so luong</td>
+                <td><input type="text" name="" id="soluong" onchange="tinhtien()"></td>
+            </tr>
+
+            <tr>
+                <td>Noi giao hang</td>
+                <td><input type="radio" name="nnh" id="" onchange="diadiem()">Noi thanh</td>
+                <td><input type="radio" name="nnh" id="" onchange="diadiem()">Ngoai thanh</td>
+
+            </tr>
+
+            <tr>
+                <td>Phi van chuyen</td>
+                <td><input type="text" name="" id="phivanchuyen" readonly onchange="tinhtien()"></td>
+            </tr>
+
+            <tr>
+                <td>Thanh tien</td>
+                <td><input type="text" name="" id="thanhtien" readonly></td>
+            </tr>
+            <tr>
+                <td><input type="submit"></td>
+            </tr>
+        </table>
+    </form>
+
+    <script>
+        function tinhtien(){
+            var dongia=document.getElementById("dongia")
+            var soluong=document.getElementById("soluong")
+            var phivanchuyen=document.getElementById("phivanchuyen")
+            document.getElementById("thanhtien").value=(Number(dongia.value)*Number(soluong.value)+Number(phivanchuyen.value));
+        }
+        function Loaihang(){
+            var lh=document.getElementById("loaihang")
+            if(lh.value=="loai 1"){
+                dongia.value=7000;
+            }
+            if(lh.value=="loai 2"){
+                dongia.value=9000;
+            }
+            tinhtien();
+        }
+        function diadiem(){
+            var noi=document.getElementsByName('nnh')
+                if(noi[0].checked){
+                    phivanchuyen.value=30000
+                }
+                if(noi[1].checked){
+                    phivanchuyen.value=80000
+                }
+                tinhtien();
+            
+        }
+        function datmua(){
+            var kh=document.getElementById('khachhang')
+            const nameRang=/^(?=.*[a-zA-Z])(?=.*\d).+$/
+
+            if(kh.value.trim()==""){
+                alert("Nhap ten khach hang")
+                return false;
+            }else if(!nameRang.test(kh)){
+                alert("Ten khach hang bao gom ca chu va so ")
+                return false;
+            }
+
+
+           
+            var lh=document.getElementById("loaihang")
+            if(lh.value=="chonloai"){
+                alert("chon loai hang")
+                return false;
+            }
+
+            var soluong=document.getElementById("soluong")
+            if(soluong.value.trim()==""){
+                alert("Nhap so luong")
+                return false;
+
+            }
+            if(isNaN(soluong.value)){
+                alert("Nhap bang so ")
+                return false;
+            }
+            if(soluong.value<0){
+                alert("Nhap so luong > 0")
+                return false;
+
+            }
+
+            var noi=document.getElementsByName("nnh")
+            if(!noi[0].checked && !noi[1].checked){
+                alert("chon noi giao hang")
+                return false;
+
+            }
+            alert('bạn đã đặt hàng thành công')
+            return true;
+        }
+    
+    </script>
+</body>
+</html>

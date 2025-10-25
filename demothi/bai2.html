@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Đơn hàng</h1>
+    <form action="" onsubmit="return dathang()">
+        <table>
+            <tr>
+                <td>Tên Khách hàng</td>
+                <td><input type="text" name="" id="name"></td>
+            </tr>
+
+            <tr>
+                <td>Số điện thoại</td>
+                <td><input type="tel" name="" id="tel"></td>
+            </tr>
+
+            <tr>
+                <td>Địa chỉ</td>
+                <td><input type="text" name="" id="diachi"></td>
+            </tr>
+            <tr>
+                <td>Giao hàng</td>
+                <td>
+                    <input type="radio" name="gh" id="" onchange="diadiem()">Bình thường
+                    <input type="radio" name="gh" id="" onchange="diadiem()">Hỏa tốc
+                </td>
+            </tr>
+        </table>
+<br><br>
+        <table border="1" cellspacing="0" >
+            <tr>
+                <th>STT</th>
+                <th>Tên Sản Phẩm</th>
+                <th>Gía tiền</th>
+                <th>Size</th>
+                <th>Số lượng</th>
+                <th>Thành tiền</th>
+            </tr>
+
+            <tr>
+                <td>1</td>
+                <td>Trà sữa</td>
+                <td><input type="text" name="" class="dongia" value="30000" readonly></td>
+                <td>
+                    <select name="size" id="">
+                        <option value="0">S</option>
+                        <option value="5000">M</option>
+                        <option value="10000">L</option>
+                    </select>
+                </td>
+                <td>
+                    <input type="number" min="0" name="soluong" value="1" >
+                </td>
+                <td><input type="text" name="" class="thanhtien" readonly></td>
+            </tr>
+
+            <tr>
+                <td>2</td>
+                <td>Trà Dào</td>
+                <td><input type="text" name="" class="dongia" value="35000" readonly ></td>
+                <td>
+                    <select name="size" id="">
+                        <option value="0">S</option>
+                        <option value="5000">M</option>
+                        <option value="10000">L</option>
+                    </select>
+                </td>
+                <td>
+                    <input type="number" min="0" name="soluong" value="1" >
+                </td>
+                <td><input type="text" name="" class="thanhtien" readonly></td>
+            </tr>
+
+
+
+
+            <tr>
+                <td>3</td>
+                <td>Trà Chanh</td>
+                <td><input type="text" name="" class="dongia" value="40000" readonly></td>
+                <td>
+                    <select name="size" id="">
+                        <option value="0">S</option>
+                        <option value="5000">M</option>
+                        <option value="10000">L</option>
+                    </select>
+                </td>
+                <td>
+                    <input type="number" min="0" name="soluong" value="1" >
+                </td>
+                <td><input type="text" name="" class="thanhtien" readonly></td>
+            </tr>
+
+
+
+            <tr>
+                <td>4</td>
+                <td>Trà Bưởi</td>
+                <td><input type="text" name="" class="dongia" value="20000" readonly ></td>
+                <td>
+                    <select name="size" id="">
+                        <option value="0">S</option>
+                        <option value="5000">M</option>
+                        <option value="10000">L</option>
+                    </select>
+                </td>
+                <td>
+                    <input type="number" min="0" name="soluong" value="1" >
+                </td>
+                <td><input type="text" name="" class="thanhtien" readonly></td>
+            </tr>
+
+
+            <tr>
+                <td>5</td>
+                <td>Trà Mận</td>
+                <td><input type="text" name="" class="dongia" value="40000" readonly ></td>
+                <td>
+                    <select name="size" id="">
+                        <option value="0">S</option>
+                        <option value="5000">M</option>
+                        <option value="10000">L</option>
+                    </select>
+                </td>
+                <td>
+                    <input type="number" min="0" name="soluong" value="1">
+                </td>
+                <td><input type="text" name="" class="thanhtien" readonly></td>
+            </tr>
+
+            
+            <tr>
+                <td colspan="5">Tổng tiền</td>
+                <td><input type="text" name="" id="tongtien" readonly></td>
+            </tr>
+
+    
+        </table>
+        <button type="submit" style="text-align: center; margin: 20px 0px 0px 27%;"> Đặt mua</button>
+    </form>
+<script src="bai3.js">
+
+</script>
+
+</body>
+</html>

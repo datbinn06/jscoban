@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng ký khóa học</title>
+    <style>
+        span {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+    <h1>Đăng ký khóa học</h1>
+    <form action="" onsubmit="return dangky()">
+        <table>
+            <tr>
+                <td>Họ tên</td>
+                <td>
+                    <input type="text" name="name" id="name">
+                    <span id="erroname"></span>
+                </td>
+            </tr>
+
+            <tr>
+                <td>Email</td>
+                <td>
+                    <input type="email" name="email" id="email">
+                    <span id="erroemail"></span>
+                </td>
+            </tr>
+
+            <tr>
+                <td>Mật khẩu</td>
+                <td>
+                    <input type="password" name="password" id="password">
+                    <span id="erropass"></span>
+                </td>
+            </tr>
+
+            <tr>
+                <td>Nhập lại mật khẩu</td>
+                <td>
+                    <input type="password" name="repass" id="repass">
+                    <span id="errorepass"></span>
+                </td>
+            </tr>
+
+            <tr>
+                <td>SĐT</td>
+                <td>
+                    <input type="tel" id="tel">
+                    <span id="errotel"></span>
+                </td>
+            </tr>
+
+            <tr>
+                <td>Khóa học</td>
+                <td>
+                    <select id="khoahoc">
+                        <option value="chon khoa">Chọn khóa</option>
+                        <option value="JS">JS</option>
+                        <option value="PHP">PHP</option>
+                    </select>
+                    <span id="errokhoahoc"></span>
+                </td>
+            </tr>
+
+            <tr>
+                <td>Học phí</td>
+                <td>
+                    <input type="text" id="dongia">
+                    <span id="errodongia"></span>
+                </td>
+            </tr>
+
+            <tr>
+                <td>Số lượng</td>
+                <td>
+                    <input type="number" id="soluong">
+                    <span id="errosoluong"></span>
+                </td>
+            </tr>
+
+            <tr>
+                <td>Thành tiền</td>
+                <td>
+                    <input type="text" id="thanhtien">
+                    <span id="errothanhtien"></span>
+                </td>
+            </tr>
+
+            <tr>
+                <td>Hình thức học</td>
+                <td>
+                    <input type="radio" name="hth" value="taichuong">Tại trường
+                    <input type="radio" name="hth" value="online">Online
+                    <span id="errott"></span>
+                </td>
+            </tr>
+
+            <tr>
+                <td>Vé gửi xe</td>
+                <td>
+                    <input type="text" id="veguixe">
+                    <span id="erroxe"></span>
+                </td>
+            </tr>
+
+            <tr>
+                <td><button type="submit">Đăng ký</button></td>
+            </tr>
+        </table>
+    </form>
+
+    <script>
+        function dangky() {
+            // Xóa lỗi cũ
+            document.getElementById("erroname").innerHTML = '';
+            document.getElementById("erroemail").innerHTML = '';
+            document.getElementById("erropass").innerHTML = '';
+            document.getElementById("errorepass").innerHTML = '';
+            document.getElementById("errotel").innerHTML = '';
+            document.getElementById("errokhoahoc").innerHTML = '';
+            document.getElementById("errodongia").innerHTML = '';
+            document.getElementById("errosoluong").innerHTML = '';
+            document.getElementById("errothanhtien").innerHTML = '';
+            document.getElementById("errott").innerHTML = '';
+            document.getElementById("erroxe").innerHTML = '';
+
+            // Lấy dữ liệu từ form
+            var name = document.getElementById('name').value.trim();
+            var email = document.getElementById('email').value.trim();
+            var password = document.getElementById('password').value.trim();
+            var repass = document.getElementById('repass').value.trim();
+            var tel = document.getElementById('tel').value.trim();
+            var khoahoc = document.getElementById('khoahoc').value.trim();
+            var dongia = document.getElementById('dongia').value.trim();
+            var soluong = document.getElementById('soluong').value.trim();
+            var thanhtien = document.getElementById('thanhtien').value.trim();
+            var veguixe = document.getElementById('veguixe').value.trim();
+            var hth = document.querySelector('input[name="hth"]:checked');
+
+            // Bắt đầu kiểm tra
+            let isValid = true;
+
+            const nameRang = /^(?=.*[a-zA-Z])(?=.*\d).+$/;
+            const passRang = /^(?=.*[a-z])(?=.*\d).{6,}$/;
+
+            if (name === "") {
+                document.getElementById("erroname").innerHTML = "Không được để trống";
+                isValid = false;
+            } else if (!nameRang.test(name)) {
+                document.getElementById("erroname").innerHTML = "Tên phải có chữ + số";
+                isValid = false;
+            }
+
+            if (email === "") {
+                document.getElementById("erroemail").innerHTML = "Không được để trống";
+                isValid = false;
+            }
+
+            if (password === "") {
+                document.getElementById("erropass").innerHTML = "Không được để trống";
+                isValid = false;
+            } else if (!passRang.test(password)) {
+                document.getElementById("erropass").innerHTML = "Phải có chữ và số, ít nhất 6 ký tự";
+                isValid = false;
+            }
+
+            if (repass === "") {
+                document.getElementById("errorepass").innerHTML = "Không được để trống";
+                isValid = false;
+            } else if (repass !== password) {
+                document.getElementById("errorepass").innerHTML = "Mật khẩu không khớp";
+                isValid = false;
+            }
+
+            if (tel === "") {
+                document.getElementById("errotel").innerHTML = "Không được để trống";
+                isValid = false;
+            }
+
+            if (khoahoc === "chon khoa") {
+                document.getElementById("errokhoahoc").innerHTML = "Vui lòng chọn khóa học";
+                isValid = false;
+            }
+
+            if (!hth) {
+                document.getElementById("errott").innerHTML = "Chọn hình thức học";
+                isValid = false;
+            }
+
+            return isValid;
+        }
+    </script>
+</body>
+</html>

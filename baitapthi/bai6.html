@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <style>
+        span{
+            color: red;
+        }
+    </style>
+        <form action="" onsubmit="return datmua()" >
+            <table >
+                <tr>
+                    <td>Ten dang nhap</td>
+                    <td>
+                        <input type="text" name="" id="name">
+                        <span id="erroname"></span>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Mat khau</td>
+                    <td>
+                        <input type="password" name="" id="password">
+                        <span id="erropass"></span>
+                    </td>
+                </tr><tr>
+                    <td>Nhap lai mat khau</td>
+                    <td>
+                        <input type="password" name="" id="repass">
+                        <span id="errorepass"></span>
+                    </td>
+                </tr><tr>
+                    <td>email</td>
+                    <td>
+                        <input type="email" name="" id="email">
+                        <span id="erroemail"></span>
+                    </td>
+                </tr><tr>
+                    <td>Phone</td>
+                    <td>
+                        <input type="tel" name="" id="tel">
+                        <span id="errotel"></span>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="2"><button type="submit" >Dat mua</button></td>
+                </tr>
+            </table>
+        </form>
+
+        <script>
+            function datmua(){
+                document.getElementById('name').innerHTML='';
+                document.getElementById('password').innerHTML='';
+                document.getElementById('repass').innerHTML='';
+                document.getElementById('email').innerHTML='';
+                document.getElementById('tel').innerHTML='';
+
+
+                var name=document.getElementById('name').value.trim();
+                var password=document.getElementById('password').value.trim();
+                var repass=document.getElementById('repass').value.trim();
+                var email=document.getElementById('email').value.trim();
+                var tel=document.getElementById('tel').value.trim();
+
+
+
+
+                const nameRang=/^(?=.*[a-zA-Z])(?=.*\d).+$/
+                let isvali=true
+                if(name===""){
+                    document.getElementById('erroname').innerHTML='khong dc de trong'
+                    isvali=false
+                }
+                else if(!nameRang.test(name)){
+                 document.getElementById('erroname').innerHTML='ten phai co chu + so'
+                 isvali=false
+                    }  
+
+
+                const passRang = /^(?=.*[a-z])(?=.*[A-Z]).{6,}$/
+                
+                if(password===""){
+                    document.getElementById('erropass').innerHTML='khong dc de trong'
+                    isvali=false
+
+                }else if(!passRang.test(password)){
+                    document.getElementById("erropass").innerHTML='phai co chu hoa chu thuong'
+                    isvali=false
+                }
+
+
+
+                if(repass===""){
+                    document.getElementById('errorepass').innerHTML='khong dc de trong'
+                    isvali=false
+                }else if(repass !== password){
+                    document.getElementById("errorepass").innerHTML = 'mat khau khong khop';
+                    isvali = false;
+                    }
+
+
+                    
+
+                if(email===""){
+                    document.getElementById('erroemail').innerHTML='khong dc de trong'
+                    isvali=false
+
+
+
+                }if(tel===""){
+                    document.getElementById('errotel').innerHTML='khong dc de trong'
+                    isvali=false
+                }
+
+                return isvali
+
+            }
+        </script>
+</body>
+</html>

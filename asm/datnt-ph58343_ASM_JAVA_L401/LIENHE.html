@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="layuot.css">
+</head>
+<body onload="start()">
+    <div class="warper">
+        <header class="header-main">
+             <img src="images/logo.jpg" alt="" class="logo-main">
+        </header>
+           
+        <nav class="nav-main">
+           <ul>
+            <li><a href="trangchu.html">Trang chủ</a></li>
+            <li><a href="gioithieu.html"> Giới Thiệu</a></li>
+            <li><a href="tintuc.html">Tin tức</a></li>
+            <li><a href="sanpham.html">Sản phẩm</a></li>
+            <li><a href="LIENHE.html">Liên hệ</a></li>
+            <li><a href="HDMH.html">HMDH</a></li>
+            <div class="input-main">
+                <input type="search" placeholder="Tìm kiếm ở đây ">
+                <button class="button-main">tìm kiếm</button>
+                </div>
+           </ul>
+        </nav>
+   
+       
+        <div class="content">
+            <img src="img/1.jpg" class="slide-img" alt="silder" id="silder">
+            
+            <input type="button" value="start" onclick="start()">
+            <input type="button" value="stop" onclick="stop()">
+            <input type="button" value="first" onclick="first()">
+            <input type="button" value="last" onclick="last()">
+            <input type="button" value="next" onclick="next()">
+            <input type="button" value="back" onclick="back()">
+        </div>
+        
+
+        <h1 class="tieude">LIÊN HỆ VỚI CHANEL </h1> 
+        <div class="lienhe-main">
+        <p>Họ Tên</p><input type="Họ Tên " name="" id="" placeholder="HỌ TÊN * ">
+        <br><br>
+        <p>EMAIL</p><input type="email" name="" id="" placeholder="EMAIL *">
+        <br><br>
+        <p>Số Điện Thoại </p><input type="Số Điện Thoại" name="" placeholder=" Số Điện Thoại *"  >
+        <br><br>
+        <p>HỖ TRỢ </p><input type="" id="" placeholder="Bạn cần Chanel hỡ trợ về điều gì">
+        <input type="submit" value=" Gửi " class="Btnut">
+        <br><br>
+        </div>
+
+
+  <div class="map-container" >
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d59587.97840467683!2d105.7957638661283!3d21.022734639770764!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3135ab9bd9861ca1%3A0xe7887f7b72ca17a9!2zSMOgIE7hu5lpLCBWaeG7h3QgTmFt!5e0!3m2!1svi!2s!4v1739699389788!5m2!1svi!2s" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    
+  </div>
+           
+        
+<br><br>
+<footer>
+  <div class="footer-container">
+      <div class="footer-column">
+          <h3 class="h3-main">Về Chanel Shop</h3>
+          <ul>
+              <li><a href=""> Đánh Gía :  Chuyên cung cấp nước hoa chính hãng với giá tốt nhất.</a></li>
+              <li><a href="">Địa chỉ: 123 Đường ABC, Quận XYZ, HÀ NỘI</a></li>
+              <li><a href=""> SDT : 0123 456 789</a></li>
+              <li><a href=""> EMAIL : contact@chanelshop.com</a></li>
+          </ul>
+      </div>
+
+      <div class="footer-column">
+          <h3>Liên kết nhanh</h3>
+          <ul>
+              <li><a href="trangchu.html">Trang chủ</a></li>
+              <li><a href="gioithieu.html">Giới thiệu</a></li>
+              <li><a href="sanpham.html">Sản phẩm</a></li>
+              <li><a href="tintuc.html">Tin tức</a></li>
+              <li><a href="lienhe.html">Liên hệ</a></li>
+          </ul>
+      </div>
+
+      <div class="footer-column">
+          <h3>Theo dõi chúng tôi</h3>
+          <ul>
+              <li><a href="https://www.facebook.com/109031844564937?ref=embed_page">Trang fb của shop</a></li>
+          </ul>
+      </div>
+
+  </div>
+</footer>
+    </div>
+    <script>
+        var anhArr =[];
+       var index=0;
+       var t;
+       var anh=document.getElementById('silder');
+
+       for(let i=0;i<3;i++){
+    anhArr[i]=new Image;
+    anhArr[i].src='img/'+(i+1)+'.jpg'; 
+}
+
+function start() {
+    document.getElementById('silder').src = anhArr[index].src;
+    index = (index + 1) % anhArr.length;
+    t = setTimeout(start, 1000);
+}
+
+       function stop() {
+        clearTimeout(t);
+       }
+       
+       function first(){
+            index=0;
+            anh.src=anhArr[index].src
+        }
+        function last(){
+            index=anhArr.length-1;
+            anh.src=anhArr[index].src
+        }
+        function next(){
+            index++;
+            if(index==anhArr.length){
+                index=0;
+            }
+            anh.src=anhArr[index].src
+        }
+        function back(){
+            index--;
+            if(index<0){
+                index=anhArr.length-1
+            }
+            anh.src=anhArr[index].src
+        }
+    </script>
+</body>
+</html>

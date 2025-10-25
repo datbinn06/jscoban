@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <form action="" onsubmit=" return datve();">
+        <label for="">Ten khach hang </label><br>
+        <input type="text" name="name" id="name"><br>
+    
+        <br><br>
+        <label for="">Loai hang</label>
+            <select name="" id="loaihang"  onchange="thaydoighe();" >
+                <option value="chon ghe">chon loai</option>
+                <option value="loai thuong">loai thuong</option>
+                <option value="loai vip">loai vip</option>
+            </select><br><br>   
+
+        <label for="">Don gia </label>
+            <input type="number" min="0" step="1" name="" id="dongia" value="0" onchange="tinhtien();">
+        <br><br>
+
+        <label for="">So luong ve</label>
+        <input type="number" id="soluong" min="0" step="0" value="0" onchange="tinhtien();">
+<br><br>
+        <label for="">Gio chieu</label>
+        <select name="" id="giochieu">
+            <option value="chon gio">chon gio chieu</option>
+            <option value="15h">15h</option>
+            <option value="18h">18h</option>
+            <option value="20h">10h</option>
+        </select>
+        <br>
+<br>
+        <label for="">Tinh tien</label>
+        <input type="number" name="" id="thanhtien"><br>
+
+
+
+         <button type="submit" onchange="datve();">Dat ve </button><br>
+    </form>
+ 
+
+
+    <script>
+
+        function tinhtien(){
+            var dongia = document.getElementById('dongia');
+            var soluong = document.getElementById('soluong');
+            document.getElementById("thanhtien").value = Number(dongia.value)*Number(soluong.value);
+        }
+
+
+         function thaydoighe(){
+            var loaighe = document.getElementById('loaihang').value;
+            var dongia = document.getElementById('dongia');
+
+            if(loaighe ==="loai thuong"){
+                dongia.value = 70000;
+            }else if(loaighe ==="loai vip"){
+                dongia.value = 120000;
+            }else{
+                dongia.value=0;
+            }
+            tinhtien();
+         }
+         
+         function datve(){
+              var kh = document.getElementById("name")
+              if(kh.value ===""){
+              alert("Khong dc de trong khach hang");
+              return false;
+              }
+
+
+
+              var lh = document.getElementById("loaihang")
+              if(lh.value ==="chon ghe"){
+              alert("Khong dc de trong loai hang");
+              return false;
+
+              }
+              var dg=document.getElementById("dongia")
+                if(dg.value==0){
+                 alert("don gia > 0 ");
+                 return false;
+        }
+
+              var sl =document.getElementById("soluong")
+              if(sl.value==0){
+                alert("vui long chon so luong > 0 ");
+                return false;
+              }
+
+              var gc = document.getElementById("giochieu")
+              if(gc.value==="chon gio"){
+                alert("chon gio chieu");
+                return false;
+              }
+
+              alert('ban da dat hang thanh cong ');
+           return true;
+
+         }
+
+
+    </script>
+
+    <style>
+        form{
+            text-align: center;
+        }
+    </style>
+
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+        <form action="" onsubmit="return kiemtra()">
+          <table>
+            <tr>
+                <td>Sản Phẩm</td>
+                <td><input type="text" name="" id="sanpham"></td>
+            </tr>
+            <tr>
+                <td>Loại</td>
+                <td>
+                    <select name="" id="loai">
+                            <option value="" hidden></option>
+                            <option value="1">Loại 1</option>
+                            <option value="2">Loại 2</option>
+                            <option value="3">Loại 3</option>
+                    </select>
+                </td>
+            </tr>
+            <tr>
+                <td>Đơn giá</td>
+                <td>
+                    <input type="text" name="" id="dongia">
+                </td>
+            </tr>
+            <tr>
+                <td>Nơi nhận hàng:</td>
+                <td>
+                    <input type="radio" name="vanchuyen"
+                    onclick="hienthi(false)"> Nội Thành
+                    <input type="radio" name="vanchuyen"
+                    onclick="hienthi(true)"> Ngoại Thành
+                </td>
+            </tr>
+            <tr style="display: none;" id="phi_vc">
+                <td>Phí vận chuyển:</td>
+                <td><input value="100000" readonly></td>
+            </tr>
+            <tr>
+                <td colspan="2"> <hr> </td>
+            </tr>
+            <tr>
+                <td colspan="2"> <button type="submit">Đặt mua</button> </td>
+            </tr>
+          </table>
+        </form> 
+
+    <script >
+function hienthi(phingoaithanh){
+    var phivc=document.getElementById('phi_vc')
+    phivc.style.display=phingoaithanh ? '' :'none'
+}
+function kiemtra(){
+    //kiểm tra sản phẩm
+    var sp=document.getElementById('sanpham');
+    if(sp.value.length==0){
+        alert('nhập tên sản phẩm')
+        return false;
+    }
+    //kiểm tra loại hàng
+    var loaihang=document.getElementById('loai');
+    if(loaihang.value.length==0){
+        alert('chọn loại hàng')
+        return false;
+    }
+    //kiểm tra đơn giá
+    var gia=document.getElementById('dongia')
+    if(gia.value.trim()===''){
+        alert('nhập đơn giá')
+        return false;
+    }
+    if(isNaN(gia.value)){
+        alert('số tiền bằng số')
+        return false;
+    }
+    if(parseFloat(gia.value)<=0){
+        alert('nhập số dương')
+        return false;
+    }
+    var radio=document.getElementsByName('vanchuyen')
+    if(!radio[0].checked && !radio[1].checked){
+        alert('chọn nơi vận chuyển')
+        return false;
+    }
+    alert('bạn đã đặt hàng thành công')
+   return true;
+}
+    </script>
+</body>
+</html>

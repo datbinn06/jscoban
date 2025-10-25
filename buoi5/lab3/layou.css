@@ -1,0 +1,13 @@
+.button-main{
+    text-align: center;
+
+    
+}
+button{
+    width: 50px;
+    margin: 2px;
+}
+button:hover{
+    background-color: blue;
+    color: white;
+}
